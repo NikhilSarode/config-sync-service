@@ -1,0 +1,25 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    admin:
+      auto-create: true #dont use in production
+    consumer:
+      group-id: config-sync-group
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+  datasource:
+    url: jdbc:mysql://localhost:3306/config_db
+    username: root
+    password: root
+  couchbase:
+    connection-string: couchbase://localhost
+    username: Administrator
+    password: password
+    bucket-name: config_data
+
+logging:
+  level:
+    org.springframework: INFO

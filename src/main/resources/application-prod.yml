@@ -1,0 +1,27 @@
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    admin:
+      auto-create: false
+    consumer:
+      group-id: config-sync-group
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  couchbase:
+    connection-string: ${COUCHBASE_URL}
+    username:  ${COUCHBASE_USERNAME}
+    password:  ${COUCHBASE_PASSWORD}
+    bucket-name: config_data
+
+logging:
+  level:
+    org.springframework: INFO
